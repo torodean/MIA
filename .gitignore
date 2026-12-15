@@ -39,6 +39,9 @@
 *.o
 *.out
 *.ilg
+*.fdb_latexmk
+*.fls
+*.ind
 
 # Compiled Object files
 **/.DS_Store
