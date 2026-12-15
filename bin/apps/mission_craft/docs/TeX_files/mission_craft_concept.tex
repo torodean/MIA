@@ -4,12 +4,59 @@ MissionCraft (MC) is a game meant to work on both computer and mobile devices. A
 
 The basic idea behind MC is that the player has a small base (town, garrison, village, etc), which they build up over time. They build their base up by sending adventurers out on missions to collect resources which they can then use to upgrade their base and craft new items. The game draws inspiration from a few other games, such as Warcraft III's building system, World Of Warcraft's Crafting system and legacy talent trees, No Man's Sky's inventory and freighter mission system, Star Wars The Old Republic's equipment system, KOTOR II's workbench system, Dungeons and Dragons, and many more.
 
-This chapter describes the game at a high level. Later chapters expand on individual systems in more detail.
+This chapter describes the game at a high level. Later chapters expand on individual systems in more detail. All of these various systems are mostly just ideas and concepts that could one day be implemented. In reality, the game will start with a small subset of them, and will slowly expand as time and resources progress.
 
 
 
 
 
+
+
+
+
+
+\section{Time System}\label{section:time_system}
+
+MissionCraft will use the real-world time clock. Progress will continue while the app is off, so missions, crafting, and production will complete in real time, even when the game is not running. When an internet connection is made, time calibration and corrections will be performed.
+
+Since the game runs on real-world time, things such as daily missions and cooldowns will also run on the real-world clock. Potential mission speed-ups (see section \ref{section:monetization}) would skip ahead in this real-world time.
+
+Whether cheating will need to be carefully handled is not decided yet. It will if there are server-specifics, such as a real world market which players interact with between each-other. If the game behaves as a single player game, it will not need to be.
+
+
+
+
+
+\section{User Interface}\label{section:user_interface}
+
+The user interface (UI) will need to prioritize simplicity and ease of use. Since there is a potential for a ton of interconnected systems, a simple UI will be critical for making things clear and easy to use. This is especially important since many of the systems will have their own menus, such as the adventurers menu, the items menu, and the building menu.
+
+
+
+
+
+\section{Getting Started}\label{section:getting_started}
+
+A brand new player will have just enough things to get them started. Tentatively, they will start with the following:
+
+\begin{table}[htbp]
+\centering
+\caption{Starting State}
+\label{table:starting_state}
+\begin{tabular}{|p{4cm}|p{9cm}|}
+\hline
+\textbf{Starting Thing} & \textbf{Purpose} \\
+\hline
+Adventurer & The single adventurer which will go on the player's first missions. \\
+\hline
+Tent & The starting housing unit, housing the starting adventurer. \\
+\hline
+Mission Table & Provides access to missions from the start. \\
+\hline
+\end{tabular}
+\end{table}
+
+A small number of tutorial quests and missions will let them get their bearings. Other buildings will have hints and tutorials as they become available. New features will slowly be revealed as gameplay happens.
 
 
 
@@ -63,7 +110,7 @@ The base will be similar in function to the Garrison in WoW\footnote{The Garriso
 
 \subsection{Building Menu}
 
-The building menu will be available either directly by the player or after the player builds a building which manages other building projects (to be determined). If the player always has access to it, then it takes away a function another building can hold. However, it prevents a need for a building to exist before the player has that feature. This could be introduced as part of the tutorial, which would guarantee the player has this building done by the time they start playing on their own.
+The building menu will be available either directly by the player or after the player builds a building which manages other building projects (to be determined). If the player always has access to it, then it takes away a function another building can hold. However, it prevents a need for a building to exist before the player has that feature. This could be introduced as part of the tutorial, which would guarantee the player has this building done by the time they start playing on their own. The starting state (see section \ref{section:getting_started}) will need to be accounted for here. The building menu could start as a simple menu which later turns into a building function, or it could start as an item, such as plans for the first building, which then becomes the menu of that building.
 
 
 
@@ -81,8 +128,9 @@ There will be many types of buildings the player can build. Some of these buildi
 
 \begin{itemize}[noitemsep, topsep=0pt]
 	\item \textbf{Housing Units}: This is the primary housing unit for the adventurer(s). As the housing unit expands, or more are built, the player can have more adventurers at their base.
+	\item \textbf{Tent}: A basic housing unit, which new players will start with (see section \ref{section:getting_started}).
 	\item \textbf{Farm}: A farm is a building capable of producing food. Adventurers can work at the farm to provide increased food supply, which allows the players to increase the number of total adventurers they have and the number of missions they can go on.
-	\item \textbf{Mission Hall}: The primary building for coordinating missions. This building will provide the player with daily missions and allow the player to send their adventurers out on various missions.
+	\item \textbf{Mission Hall}: The primary building for coordinating missions. This building will provide the player with daily missions and allow the player to send their adventurers out on various missions. New players will start with a basic mission table, which provides access to missions before a full Mission Hall is built.
 	\item \textbf{Storage Unit}: The storage unit provides storage for the player to hold items. The storage can be expanded to allow the player to have more items.
 	\item \textbf{Blacksmith}: The blacksmith provides the player the option to craft equipment. The equipment can be given to adventurers to improve their success rate of missions.
 	\item \textbf{Lumber Mill}: The lumber mill provides a steady supply of wood, which can be used for upgrading and building buildings and items.
@@ -100,6 +148,7 @@ There will be many types of buildings the player can build. Some of these buildi
 	\item \textbf{Exploration Outpost}: Serves as a hub for scouting and map exploration. Adventurers can be sent to uncover hidden areas, reveal resources, or discover secret missions. Upgrading this building increases the range and speed of exploration and may unlock advanced expedition missions.
 	\item \textbf{Jewelcrafter}: This building allows the player to craft jewels and trinkets to assist the adventurers on missions.
 	\item \textbf{Embassy}: This building manages relations with other discovered factions.
+	\item \textbf{Infirmary}: A medical building which treats sick adventurers and helps prevent sicknesses from spreading through the garrison (see section \ref{section:population_effects}).
 \end{itemize}
 
 
@@ -201,7 +250,7 @@ Each adventurer will have a set of stats, which determine how well it can do on 
 
 \subsection{Adventurer Gear}
 
-Each adventurer will have a set of gear which can boost the adventurer stats. Gear is obtained through mission rewards, purchasing, trading, or crafting. Each adventurer will have gear `slots' which can be populated with gear. A list of potential gear slots for the adventurers follow:
+Each adventurer will have a set of gear which can boost the adventurer stats. Gear is obtained through mission rewards, purchasing, trading, or crafting. Gear can break, such as when a mission fails (see section \ref{section:missions}), and can be repaired. How and where gear is repaired is not decided yet. Each adventurer will have gear `slots' which can be populated with gear. A list of potential gear slots for the adventurers follow:
 
 \begin{multicols}{3}
     \begin{itemize}[noitemsep, topsep=0pt]
@@ -226,13 +275,21 @@ Each adventurer will have a set of gear which can boost the adventurer stats. Ge
 
 The adventurer gear will display in a separate menu which is accessible through each of the adventurers. The player will have access to this window as soon as they have an adventurer (which will be at the start of the game).
 
+\subsection{Adventurer Death}\label{section:adventurer_death}
+
+When adventurers die, they will not be permanently lost. Instead, they will have a resurrection timer, and it will take time to bring them back. Higher level adventurers will potentially take more time to revive. The resurrection timer will run on the real-world time clock (see section \ref{section:time_system}), so revival can complete while the app is off. Dead adventurers cannot be sent on missions or work at buildings until they are revived.
+
+\subsection{Food Supply}
+
+If the food supply runs out, random adventurers will stop working and remain dormant. Dormant adventurers will not work at their buildings until the food supply is restored. Since the game uses real-world time, the food supply will be consumed by adventurers over time, and will need to be continually replenished through food production, such as from farms.
 
 
 
 
 
 
-\section{Missions}
+
+\section{Missions}\label{section:missions}
 
 The missions are the primary means for the player to level up their adventurers, gather materials, and progress through the game. Missions are completed automatically: the player sends adventurers out on a mission, and the adventurers finish it without further input. The player will be able to select which adventurers they want to send out on missions and which missions they want to complete. The mission board will have randomly generated missions which increase in difficulty as the player's adventurers and base improve. The missions will each have some time, which is the time that the mission takes to complete. Each mission will have a type, and will provide rewards for completing. The player will have a better chance and completing missions and gaining more rewards if their adventurers have the required skills for the specific mission. Each type of mission will benefit from different adventurer stats. A potential list of some mission types with brief descriptions follows:
 
@@ -256,13 +313,33 @@ The missions are the primary means for the player to level up their adventurers,
     \item \textbf{Recruitment Mission}: Find, recruit, or persuade new adventurers to join the base.
 \end{itemize}
 
+Missions can fail. When a mission fails, there is a chance for adventurer gear to break, which can be repaired, or for adventurers to die, which will need to be revived (see section \ref{section:adventurer_death}).
+
 \subsection{Mission Menu}
 
 The mission menu will be accessible through the mission hall building. The player will have this building by the time they complete the tutorial - as it is pivotal to any other gameplay.
 
+
+
+
+
+
+
+
+
+
 \section{Dungeons and Raids}
 
-Dungeons and raids will expand on the Dungeon/Raid Mission type. They will be similar to missions, but harder, with better loot and more risk. Raids will be harder and larger versions of dungeons, forming two difficulty tiers of the same idea. Dungeons will be discovered as the players explore the map. The loot from dungeons and raids will be better than that of regular missions, rewarding rarer items (see section \ref{section:item_rarities}). Dungeons and raids will carry more risk than regular missions, such as the death of the adventurers sent on them. Whether this death is permanent, or adventurers can be revived or healed afterwards, is not decided yet. Other risks may exist, and are not decided yet.
+Dungeons and raids will expand on the Dungeon/Raid Mission type. They will be similar to missions, but harder, with better loot and more risk. Raids will be harder and larger versions of dungeons, forming two difficulty tiers of the same idea. Dungeons will be discovered as the players explore the map. The loot from dungeons and raids will be better than that of regular missions, rewarding rarer items (see section \ref{section:item_rarities}). Dungeons and raids will carry more risk than regular missions, such as the death of the adventurers sent on them. Dead adventurers will need to be revived rather than being permanently lost (see section \ref{section:adventurer_death}). Other risks may exist, and are not decided yet.
+
+
+
+
+
+
+
+
+
 
 \section{Quests}
 
@@ -384,6 +461,60 @@ Crafting systems in games are not new - they appear in many games such as World 
 	\item The crafting system should contain many items, but those items should all make sense as to how they are obtained (such as wood from trees, sticks from a forest, rocks from a cave, etc).
 	\item For items which are staples or needed continuously, methods of automated construction should be available to the players (such as creatable farms to produce food).
 \end{enumerate}
+
+
+
+
+
+\section{Monetization}\label{section:monetization}
+
+MissionCraft will not be pay-to-win. Purchasing things in the game will not give players a significant or unfair advantage over players who do not pay for in game things. Because of this, the purchasable things will mostly be cosmetic, such as:
+
+\begin{itemize}
+	\item Cosmetic buildings.
+	\item Cosmetic model assets.
+	\item Cosmetic gear transmogs.
+	\item Base decorations and props.
+	\item Cosmetic outfits for adventurers.
+	\item Cosmetic pets or followers.
+	\item Emotes for adventurers.
+	\item Cosmetic user interface themes or portraits.
+	\item Supporter packs which bundle cosmetics.
+\end{itemize}
+
+This list will be continually added to as the design develops.
+
+There may potentially be some optional bonuses which require either watching an advertisement, or paying for an advertisement-free experience. These could be things like mission speed-ups. These bonuses would be available to non-paying players by watching an advertisement, while paying players could pay to skip the advertisements. Since the bonuses are gated behind advertisements rather than payment, they do not break the pay-to-win rule above. The odds of advertisements being added to the game are very low, as they are generally undesirable, but they remain a potential financial option if money becomes a concern.
+
+
+
+
+
+
+
+
+
+
+\section{Dynamic Weather}\label{section:dynamic_weather}
+
+The garrison will be affected by dynamic weather, with different seasons and weather events. This will provide a subtle sense of immersion, but it will also have real gameplay impacts. Certain seasons can require buildings to have certain upgrades, such as heating, to improve productivity.
+
+
+
+
+
+
+
+\section{Population Effects}\label{section:population_effects}
+
+The garrison will be affected by population effects, such as plagues or sicknesses which could be given to the garrison's population. This will provide a subtle sense of immersion, but it will also have real gameplay impacts. If these are not properly handled, they will hinder production or spread.
+
+For example, a player's adventurer could get a sickness. As he moves about the garrison, he risks spreading it to other adventurers. The player could optionally quarantine that adventurer, or build medical buildings which can automatically prevent things like this. Quarantining would keep a sick adventurer from moving about the garrison and working until they recover.
+
+
+
+
+
 
 
 
