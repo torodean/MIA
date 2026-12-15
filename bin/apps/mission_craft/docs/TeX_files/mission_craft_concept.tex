@@ -1,8 +1,10 @@
-\chapter{MissionCraft Concept}
+\chapter{High Level Concept}\label{chapter:mission_craft_concept}
 
-MissionCraft (MC) is a game meant to work on both computer and mobile devices. At the moment, there are a vast amount of features and subtleties to this game which I will attempt to accurately portray and explain this this design.
+MissionCraft (MC) is a game meant to work on both computer and mobile devices. At the moment, there are a vast amount of features and subtleties to this game which I will attempt to accurately portray and explain in this design.
 
-The basic idea behind MC is that the player has a small base (town, garrison, village, etc), which they build up over time. They build their base up by sending adventurers out on missions to collect resources which they can then use to upgrade their base and craft new items. The game draws inspiration from a few other games, such as Warcraft III's building system, World Of Warcraft's Crafting system and legacy talent trees, No Man's Sky's inventory and freighter mission system, Star Wars The Old Republic's equipment system, KOTOR II's workbench system, Dungeons and Dragons, and many more. 
+The basic idea behind MC is that the player has a small base (town, garrison, village, etc), which they build up over time. They build their base up by sending adventurers out on missions to collect resources which they can then use to upgrade their base and craft new items. The game draws inspiration from a few other games, such as Warcraft III's building system, World Of Warcraft's Crafting system and legacy talent trees, No Man's Sky's inventory and freighter mission system, Star Wars The Old Republic's equipment system, KOTOR II's workbench system, Dungeons and Dragons, and many more.
+
+This chapter describes the game at a high level. Later chapters expand on individual systems in more detail.
 
 
 
@@ -49,7 +51,7 @@ The base will be at the core of the game and provide something for players to bu
 	\end{itemize}
 \end{multicols}
 
-The base will similar in function to the Garrison in WoW\footnote{The Garrison in World of Warcraft, introduced with the Warlords of Draenor expansion, was a personalized stronghold that served as the player’s central base of operations in Draenor. It allowed players to construct and upgrade buildings on designated plots, unlocking gameplay perks such as additional followers, profession bonuses, or access to special abilities. A core feature was the follower system, where recruited NPCs could be leveled and assigned to timed missions that rewarded gear, gold, and resources. Garrison Resources were generated over time and used for upgrades and mission deployment.}, with a look closer to the towns in Warcraft III (see Figure \ref{fig:wc3town}). The player will have the option to construct new buildings or upgrade existing buildings at the cost of resources. The resources needed will depend on the type of building or upgrade. Along side the main buildings, cosmetic buildings will be available for players to give their bases a unique look. Each building will serve a different function and provide different capabilities for the player to progress. 
+The base will be similar in function to the Garrison in WoW\footnote{The Garrison in World of Warcraft, introduced with the Warlords of Draenor expansion, was a personalized stronghold that served as the player’s central base of operations in Draenor. It allowed players to construct and upgrade buildings on designated plots, unlocking gameplay perks such as additional followers, profession bonuses, or access to special abilities. A core feature was the follower system, where recruited NPCs could be leveled and assigned to timed missions that rewarded gear, gold, and resources. Garrison Resources were generated over time and used for upgrades and mission deployment.}, with a look closer to the towns in Warcraft III (see Figure \ref{fig:wc3town}). The player will have the option to construct new buildings or upgrade existing buildings at the cost of resources. The resources needed will depend on the type of building or upgrade. Along side the main buildings, cosmetic buildings will be available for players to give their bases a unique look. Each building will serve a different function and provide different capabilities for the player to progress. 
 
 \begin{figure}[htbp]
     \centering
@@ -108,7 +110,7 @@ All non-cosmetic buildings will all be upgradeable. This will unlock new things 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{./images/hunter_tent_upgrade.png}
-    \caption{This shows a somewhat crude example - thought it should get the point across. This shows a hunter tent which, as upgraded (moving from left to right) has new visual features added to it.}
+    \caption{This shows a somewhat crude example - though it should get the point across. This shows a hunter tent which, as upgraded (moving from left to right) has new visual features added to it.}
     \label{fig:wc3buildingupgrade}
 \end{figure}
 
@@ -140,7 +142,7 @@ The adventurers are the primary unit of the player. For the sake of this design,
 		\item Explorers
 		\item Scouts
 		\item Mercenaries
-		\item Heros
+		\item Heroes
 		\item Champions
 		\item Questors
 		\item Pilgrims
@@ -199,7 +201,7 @@ Each adventurer will have a set of stats, which determine how well it can do on 
 
 \subsection{Adventurer Gear}
 
-Each adventurer will have a set of gear which can boost the adventurer stats. Gear is obtained through mission rewards, purchasing, trading, or crafting. Each adventurer will have gear `slots' which can be populated with gear. A lost of potential gear slots for the adventurers follow:
+Each adventurer will have a set of gear which can boost the adventurer stats. Gear is obtained through mission rewards, purchasing, trading, or crafting. Each adventurer will have gear `slots' which can be populated with gear. A list of potential gear slots for the adventurers follow:
 
 \begin{multicols}{3}
     \begin{itemize}[noitemsep, topsep=0pt]
@@ -232,7 +234,7 @@ The adventurer gear will display in a separate menu which is accessible through 
 
 \section{Missions}
 
-The missions are the primary means for the player to level up their adventurers, gather materials, and progress through the game. The player will be able to select which adventurers they want to send out on missions and which missions they want to complete. The mission board will have randomly generated missions which increase in difficulty as the player's adventurers and base improve. The missions will each have some time, which is the time that the mission takes to complete. Each mission will have a type, and will provide rewards for completing. The player will have a better chance and completing missions and gaining more rewards if their adventurers have the required skills for the specific mission. Each type of mission will benefit from different adventurer stats. A potential list of some mission types with brief descriptions follows:
+The missions are the primary means for the player to level up their adventurers, gather materials, and progress through the game. Missions are completed automatically: the player sends adventurers out on a mission, and the adventurers finish it without further input. The player will be able to select which adventurers they want to send out on missions and which missions they want to complete. The mission board will have randomly generated missions which increase in difficulty as the player's adventurers and base improve. The missions will each have some time, which is the time that the mission takes to complete. Each mission will have a type, and will provide rewards for completing. The player will have a better chance and completing missions and gaining more rewards if their adventurers have the required skills for the specific mission. Each type of mission will benefit from different adventurer stats. A potential list of some mission types with brief descriptions follows:
 
 
 \begin{itemize}[noitemsep, topsep=0pt]
@@ -258,6 +260,10 @@ The missions are the primary means for the player to level up their adventurers,
 
 The mission menu will be accessible through the mission hall building. The player will have this building by the time they complete the tutorial - as it is pivotal to any other gameplay.
 
+\section{Quests}
+
+Quests are distinct from missions. A mission is sent out and completed automatically by adventurers, while a quest is something the player must accomplish themselves, such as completing a number of missions or crafting items. The specific quest types and rewards are not decided yet.
+
 
 
 
@@ -275,7 +281,7 @@ The player will have the option of where they want to start their adventure. Fro
     \centering
     \includegraphics[width=\textwidth]{./images/Matella_Adventure.jpg}
     \caption{This is the map of Matella - a large region created for a past Dungeons and Dragons campaign. This is a potential option for the setting of MissionCraft. If not used, it serves as a good example for what can be used as a map.}
-    \label{fig:Matella}
+    \label{fig:matella}
 \end{figure}
 
 \subsection{Map Menu}
@@ -290,7 +296,7 @@ The map menu will become accessible via the exploration outpost (or some other n
 
 \section{Reputations}
 
-As the players explore and complete missions, they will have the opportunity to be friendly or hostile towards other factions and people's they meet. Some missions can be done to gain reputations, and others can be done to lose. Benefits will exist in both paths. 
+As the players explore and complete missions, they will have the opportunity to be friendly or hostile towards other factions and peoples they meet. Some missions can be done to gain reputations, and others can be done to lose. Benefits will exist in both paths. 
 
 \subsection{Reputations Menu}
 
@@ -308,7 +314,7 @@ The reputations menu will be accessible via the Embassy building, where faction 
 
 \section{Achievements}
 
-Many modern games implement an achievement system. This seems to be a trend which doesn't always serve more of a purpose than to give a sense of accomplishment at certain points in the game. The MissionCraft achievement system will do this, but also provide pre-requisites for certain game states, items, etc. The achievements will serve as key points in the game tree to unlock new areas and features. Along with this, achievements points can be spent for in game things. What they will be spent on is not decided at this time, but perhaps cosmetics or other things.
+Many modern games implement an achievement system. This seems to be a trend which doesn't always serve more of a purpose than to give a sense of accomplishment at certain points in the game. The MissionCraft achievement system will do this, but also provide pre-requisites for certain game states, items, etc. The achievements will serve as key points in the game tree to unlock new areas and features. Along with this, achievement points can be spent on in-game things. What they will be spent on is not decided at this time, but perhaps cosmetics or other things.
 
 
 
@@ -327,10 +333,10 @@ A `tree' will be a simplified term which refers to a structured, permanent progr
     \centering
     \includegraphics[width=\textwidth]{./images/basic_tree.png}
     \caption{This shows a very basic tree with three systems - A, B, and C. The tree begins with the node A0. Once completely satisfied, this unlocks the node A1. When A1 is satisfied, A2, B1, and C1 become available. Further down the tree, A3 requires A2 and B2, while A4 requires A3 and C3. This shows that although there are multiple paths and options to take, certain things require nodes from other paths before they can be unlocked.}
-    \label{fig:Basictree}
+    \label{fig:basic_tree}
 \end{figure}
 
-Most of the systems will be tied to a tree in some way. This will determine prerequisites or progress along the game when trying to unlock certain things (new adventurers, new buildings, craftables, mission types, etc). For a basic example of a tree with multiple different systems which interconnect, see Figure \ref{fig:Basictree}.
+Most of the systems will be tied to a tree in some way. This will determine prerequisites or progress along the game when trying to unlock certain things (new adventurers, new buildings, craftables, mission types, etc). For a basic example of a tree with multiple different systems which interconnect, see Figure \ref{fig:basic_tree}.
 
 
 
@@ -345,7 +351,7 @@ The items represent all of the items that players gather and collect as they pla
 
 \subsection{Items Menu}
 
-The items menu will be a separate button on the main gui which the player can access at all times. This is because each individual building will provide some amount of storage bonus as well as any storage depots. Like the adventurer's, this is not something solely managed by a single building, but rather something which is created by a culmination of all of their buildings.
+The items menu will be a separate button on the main gui which the player can access at all times. This is because each individual building will provide some amount of storage bonus as well as any storage depots. Like the adventurers', this is not something solely managed by a single building, but rather something which is created by a culmination of all of their buildings.
 
 
 
@@ -354,13 +360,17 @@ The items menu will be a separate button on the main gui which the player can ac
 
 \section{Crafting}
 
-At its core, one of MissionCraft's core features will be an extensive crafting system. While the player utilizes buildings and adventurers to collect (acquire, farm, grow, etc) resources, they will also be able to utilize buildings to craft those resources into other items. The crafting system will be designed to both be simplistic (for those looking for a casual game), to comprehensive and expansive (to those looking to dive into the subtleties, depth, etc). 
+At its core, one of MissionCraft's core features will be an extensive crafting system. While the player utilizes buildings and adventurers to collect (acquire, farm, grow, etc) resources, they will also be able to utilize buildings to craft those resources into other items. The crafting system will be designed to both be simplistic (for those looking for a casual game), to comprehensive and expansive (to those looking to dive into the subtleties, depth, etc).
+
+The crafting and item systems will also contain an upgrade system, where various items can be upgraded (improved, enchanted, etc).
+
+See chapter \ref{chapter:crafting_concept} for more details.
 
 Crafting systems in games are not new - they appear in many games such as World of Warcraft, Minecraft, KOTOR, No Man's Sky, etc. There are certain common themes among many of the crafting systems that are good, and some which are not. MissionCraft will take inspiration from many other games to create a comprehensive, sensible, and fun crafting system. A few features that the crafting system will satisfy are as follows:
 
 \begin{enumerate}[itemsep=0pt]
-	\item The crafting system should be setup in a way where low-level resources do not become obselete or undesired in later game phases. Any item that is obtained early on, should remain useful at higher stages. This will prevent the players from feeling like choices they made early on were not worthwhile.
-	\item The crafting system should have a somewhat natural progression for casual players. This could be items which unlock naturally as buildings are unlocked, or as nearby areas are unlocked. At the same time, it should also providing some unique and unnatural possibilities for more challenge-focused players. These could be rarer recipes which are unlocked through more risky play-styles or far-away exploration type things.
+	\item The crafting system should be setup in a way where low-level resources do not become obsolete or undesired in later game phases. Any item that is obtained early on, should remain useful at higher stages. This will prevent the players from feeling like choices they made early on were not worthwhile.
+	\item The crafting system should have a somewhat natural progression for casual players. This could be items which unlock naturally as buildings are unlocked, or as nearby areas are unlocked. At the same time, it should also provide some unique and unnatural possibilities for more challenge-focused players. These could be rarer recipes which are unlocked through more risky play-styles or far-away exploration type things.
 	\item The crafting system should contain many items, but those items should all make sense as to how they are obtained (such as wood from trees, sticks from a forest, rocks from a cave, etc).
 	\item For items which are staples or needed continuously, methods of automated construction should be available to the players (such as creatable farms to produce food).
 \end{enumerate}
