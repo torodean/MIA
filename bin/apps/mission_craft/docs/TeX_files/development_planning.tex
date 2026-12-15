@@ -28,7 +28,7 @@ This method provides several benefits. It reduces development time spent on unte
 
 
 
-\section{Player System}\label{Player System}
+\section{Player System}\label{section:player_system}
 
 The player system is the system that contains the player data, progress, and interactions. It is essentially the top level system that contains and connects all the others. The player system will need to contain the following:
 
@@ -45,35 +45,35 @@ The player system is the system that contains the player data, progress, and int
 
 
 
-\section{Structures Systems}\label{Structures Systems}
+\section{Structures Systems}\label{section:structures_systems}
 
 A structure (building) is the main component of the player garrison. Different structures do different things. All of the structures will contain a set of common information. This can be called something like the StructureMetaData. The StructureMetaData will contain basic information about the structure which is defined in the following chart:
 
 \begin{table}[htbp]
 \centering
 \caption{StructureMetaData Fields}
-\label{tab}
+\label{table:structure_meta_data_fields}
 \begin{tabular}{|p{4cm}|p{9cm}|}
 \hline
-\textbf{Field} & \textbf{Purpose} \
+\textbf{Field} & \textbf{Purpose} \\
 \hline
-Structure ID & Unique identifier for the structure type. \
+Structure ID & Unique identifier for the structure type. \\
 \hline
-Structure Name & Display name presented to the player. \
+Structure Name & Display name presented to the player. \\
 \hline
-Description & Description of the structure and its purpose. \
+Description & Description of the structure and its purpose. \\
 \hline
-Structure Type & Classification of the structure (e.g., Farm, Housing Unit, Mine). \
+Structure Type & Classification of the structure (e.g., Farm, Housing Unit, Mine). \\
 \hline
-Icon Asset & Icon displayed in menus and user interface elements. \
+Icon Asset & Icon displayed in menus and user interface elements. \\
 \hline
-Model Asset & Visual model used to represent the structure in the garrison. \
+Model Asset & Visual model used to represent the structure in the garrison. \\
 \hline
-Build Cost & Resources required to construct the structure. \
+Build Cost & Resources required to construct the structure. \\
 \hline
-Construction Time & Time required to complete construction. \
+Construction Time & Time required to complete construction. \\
 \hline
-Is Cosmetic & Indicates whether the structure provides gameplay functionality or is purely decorative. \
+Is Cosmetic & Indicates whether the structure provides gameplay functionality or is purely decorative. \\
 \hline
 \end{tabular}
 \end{table}
@@ -87,7 +87,7 @@ This StructureMetaData will load the fields from a config file at initialization
 
 \section{Garrison System}
 
-The garrison system is essentially a system of buildings that the player controls. It consists of a few various parts, such as the garrison as a whole, the individual buildings, the construction of new buildings, and other related systems. This section will primarily focus on the garrison as a whole, which includes features such as adding buildings, removing buildings, and more. The individual structures which the garrison contain will be discussed in section \ref{Structures Systems}.
+The garrison system is essentially a system of buildings that the player controls. It consists of a few various parts, such as the garrison as a whole, the individual buildings, the construction of new buildings, and other related systems. This section will primarily focus on the garrison as a whole, which includes features such as adding buildings, removing buildings, and more. The individual structures which the garrison contain will be discussed in section \ref{section:structures_systems}.
 
 
 
@@ -103,6 +103,8 @@ The garrison system is essentially a system of buildings that the player control
 
 
 \section{Questing System}
+
+\section{Mission System}
 
 
 
@@ -124,6 +126,8 @@ The garrison system is essentially a system of buildings that the player control
 
 
 \section{Inventory System}
+
+\section{Crafting System}
 
 
 
@@ -157,7 +161,6 @@ The garrison system is essentially a system of buildings that the player control
 \section{Game State And Saving}
 
 This section covers information and methods used for saving the game state and storing information for saves.
-
 
 
 
