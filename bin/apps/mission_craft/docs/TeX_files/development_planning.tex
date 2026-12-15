@@ -28,6 +28,10 @@ This method provides several benefits. It reduces development time spent on unte
 
 
 
+
+
+
+
 \section{Player System}\label{section:player_system}
 
 The player system is the system that contains the player data, progress, and interactions. It is essentially the top level system that contains and connects all the others. The player system will need to contain the following:
@@ -80,6 +84,52 @@ Is Cosmetic & Indicates whether the structure provides gameplay functionality or
 
 This StructureMetaData will load the fields from a config file at initialization time, rather than having them hard-coded. The StructureMetaData therefore will need some sort of method for populating that data, say populate
 
+The model assets for structures are not static. Since many structures are upgradeable, each level of a building will potentially have a different model asset. The single Model Asset field will therefore not be sufficient, and will have to be replaced with some sort of model ladder structure. This ladder will be static and configured, loaded from the same config file as the rest of the StructureMetaData. The garrison will use the ladder to display the model matching the structure's current level, and swap the model when the structure is upgraded. This can be called something like StructureModelLadder, and will contain the following:
+
+\begin{table}[htbp]
+\centering
+\caption{StructureModelLadder Fields}
+\label{table:structure_model_ladder_fields}
+\begin{tabular}{|p{4cm}|p{9cm}|}
+\hline
+\textbf{Field} & \textbf{Purpose} \\
+\hline
+Level & The structure level this model represents. \\
+\hline
+Model Asset & Visual model displayed when the structure is at this level. \\
+\hline
+\end{tabular}
+\end{table}
+
+Some structures are upgradeable, so they will have a level associated with them, as well as storage for any upgrades which are available and/or already purchased. This information is not static or configured, but rather user-specific. It will be dynamically created for each structure the player builds, so it requires a separate structure from the StructureMetaData, something like StructureState, which references its StructureMetaData. Since the garrison needs to know where each structure is placed and who works there, the StructureState will also store garrison specific data such as its coordinates and assigned workers. Since this state is user-specific, it will need to be included in the game state saving (see section \ref{section:game_state_saving}). The StructureState will contain the following:
+
+\begin{table}[htbp]
+\centering
+\caption{StructureState Fields}
+\label{table:structure_state_fields}
+\begin{tabular}{|p{4cm}|p{9cm}|}
+\hline
+\textbf{Field} & \textbf{Purpose} \\
+\hline
+Structure Instance ID & Unique identifier for this placed structure instance. \\
+\hline
+Structure ID & Reference to the StructureMetaData of the structure type. \\
+\hline
+Current Level & The level the structure is currently at. \\
+\hline
+Available Upgrades & Upgrades which can be purchased for the structure at its current level. \\
+\hline
+Purchased Upgrades & Upgrades which have already been purchased for the structure. \\
+\hline
+Coordinates & The location of the structure within the garrison, defining its placement in the layout. \\
+\hline
+Assigned Workers & The adventurers assigned to work at the structure. \\
+\hline
+\end{tabular}
+\end{table}
+
+The structures system will have a main UI button which is available at all times, since structures are a main component of the players garrison. This build menu button will always be there. The build menu will have the option to create/add new structures, destroy old structures, move structures, etc. Through this, the player will have some customization over their garrison.
+
 
 
 
@@ -88,6 +138,23 @@ This StructureMetaData will load the fields from a config file at initialization
 \section{Garrison System}
 
 The garrison system is essentially a system of buildings that the player controls. It consists of a few various parts, such as the garrison as a whole, the individual buildings, the construction of new buildings, and other related systems. This section will primarily focus on the garrison as a whole, which includes features such as adding buildings, removing buildings, and more. The individual structures which the garrison contain will be discussed in section \ref{section:structures_systems}.
+
+For development, the garrison can be represented by a top level garrison object, something like GarrisonState, which owns the collection of placed structures. The collection is probably best stored as a list or map of StructureState objects. If a map is used, the Structure Instance ID would be the key. Since each StructureState holds its own coordinates, level, upgrades, and assigned workers, the garrison collection contains everything needed to reconstruct the buildings, their locations, layout, levels, etc. All of this data will need to be saved when saving the player state (see section \ref{section:game_state_saving}). The GarrisonState will contain the following:
+
+\begin{table}[htbp]
+\centering
+\caption{GarrisonState Fields}
+\label{table:garrison_state_fields}
+\begin{tabular}{|p{4cm}|p{9cm}|}
+\hline
+\textbf{Field} & \textbf{Purpose} \\
+\hline
+Structures & The collection of placed structures, stored as a list or map of StructureState objects. \\
+\hline
+\end{tabular}
+\end{table}
+
+The GarrisonState drives the main garrison operations: adding a structure creates a new StructureState and adds it to the collection, removing a structure deletes its entry, and moving a structure updates its coordinates.
 
 
 
@@ -103,6 +170,11 @@ The garrison system is essentially a system of buildings that the player control
 
 
 \section{Questing System}
+
+
+
+
+
 
 \section{Mission System}
 
@@ -126,6 +198,15 @@ The garrison system is essentially a system of buildings that the player control
 
 
 \section{Inventory System}
+
+
+
+
+
+
+
+
+
 
 \section{Crafting System}
 
@@ -158,9 +239,11 @@ The garrison system is essentially a system of buildings that the player control
 
 
 
-\section{Game State And Saving}
+\section{Game State And Saving}\label{section:game_state_saving}
 
 This section covers information and methods used for saving the game state and storing information for saves.
+
+The game will use the real-world time clock, with progress continuing while the app is off. Because of this, saves will need to record real-world timestamps, so that missions, crafting, and production which complete while the app is off can be resolved when the app is next opened. When an internet connection is made, time calibration and corrections will be performed (see section \ref{chapter:mission_craft_concept}).
 
 
 
